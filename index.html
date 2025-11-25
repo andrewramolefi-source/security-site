@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mmalekoa Tactical Security & Projects</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles to match the black and yellow theme and font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000; /* Primary background is black */
+        }
+        .text-primary-yellow {
+            color: #FFD700; /* A rich gold/yellow for branding */
+        }
+        .bg-primary-yellow {
+            background-color: #FFD700;
+        }
+        .text-section-header {
+            font-size: 2rem; /* Adjusted for better mobile scaling */
+            font-weight: 800;
+            letter-spacing: -0.05em;
+        }
+        @media (min-width: 768px) {
+             .text-section-header {
+                font-size: 2.5rem;
+            }
+        }
+        /* Custom scrollbar for aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFD700;
+            border-radius: 4px;
+        }
+        /* Style for inputs in the calculator */
+        select, input[type="text"] {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="bg-black text-white p-4 sticky top-0 z-50 shadow-lg shadow-black/50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#home" class="text-xl font-extrabold tracking-tight text-primary-yellow hover:text-white transition duration-300">
+                MMALEKOA TACTICAL
+            </a>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#about" class="hover:text-primary-yellow transition duration-300">About</a>
+                <a href="#security" class="hover:text-primary-yellow transition duration-300">Security Services</a>
+                <a href="#cleaning" class="hover:text-primary-yellow transition duration-300">Cleaning Services</a>
+                <a href="#contact" class="hover:text-primary-yellow transition duration-300">Contact</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-primary-yellow focus:outline-none p-2 rounded-md hover:bg-gray-800 transition">
+                <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden pt-2 bg-black">
+            <a href="#about" class="block py-3 px-4 text-base hover:bg-gray-800 rounded-lg transition duration-200">About</a>
+            <a href="#security" class="block py-3 px-4 text-base hover:bg-gray-800 rounded-lg transition duration-200">Security Services</a>
+            <a href="#cleaning" class="block py-3 px-4 text-base hover:bg-gray-800 rounded-lg transition duration-200">Cleaning Services</a>
+            <a href="#contact" class="block py-3 px-4 text-base hover:bg-gray-800 rounded-lg transition duration-200">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative overflow-hidden bg-gray-900/90 text-white min-h-[85vh] flex items-center justify-center">
+        <!-- Background Image/Effect - Placeholder for a professional security image (grayscale with yellow accent) -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://placehold.co/1920x1080/1a1a1a/FFD700?text=ADVANCED+SECURITY');"></div>
+
+        <div class="container mx-auto px-6 py-20 relative z-10 text-center">
+            <p class="text-base sm:text-lg uppercase tracking-widest text-primary-yellow mb-3">Mmalekoa Tactical Security and Projects</p>
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-black mb-6 leading-tight">
+                <span class="text-primary-yellow">SAFENESS.</span> PROTECTION. HYGIENE.
+            </h1>
+            <p class="text-md sm:text-xl max-w-3xl mx-auto mb-10 text-gray-300">
+                Your trusted partner in creating safe, clean, and well-managed spaces across South Africa. We deliver excellence built on integrity and innovation.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#quick-quote" class="bg-primary-yellow text-black font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-yellow-400 transition duration-300 transform hover:scale-105">
+                    Get an Instant Quote
+                </a>
+                <a href="#contact" class="bg-transparent border-2 border-white text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-white hover:text-black transition duration-300 transform hover:scale-105">
+                    Contact Us Directly
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quick Quote / Cost Estimator Section (Immediate Benefit) -->
+    <section id="quick-quote" class="py-16 md:py-20 bg-gray-800 text-white border-b-4 border-primary-yellow">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4 text-primary-yellow">
+                INSTANT COST ESTIMATOR
+            </h2>
+            <p class="text-gray-300 mb-8 max-w-2xl mx-auto">
+                Get an instant, non-binding estimate for your security or cleaning needs in minutes.
+            </p>
+
+            <div class="bg-black p-6 sm:p-10 rounded-xl shadow-2xl border border-gray-700">
+                <form id="quote-form" class="space-y-6 text-left">
+                    <!-- Service Type -->
+                    <div>
+                        <label for="serviceType" class="block text-sm font-medium text-gray-300 mb-2">1. Select Primary Service</label>
+                        <select id="serviceType" class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-primary-yellow focus:border-primary-yellow text-white">
+                            <option value="guarding">Security Guarding (Monthly)</option>
+                            <option value="cctv">CCTV/Technical Installation (One-Time)</option>
+                            <option value="cleaning">Commercial Cleaning (Monthly)</option>
+                        </select>
+                    </div>
+
+                    <!-- Scope/Size (Dynamic label based on service) -->
+                    <div>
+                        <label for="scopeSize" id="scopeLabel" class="block text-sm font-medium text-gray-300 mb-2">2. Estimate Scope (e.g., Small Retail / 4 Cameras / Small Office)</label>
+                        <select id="scopeSize" class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-primary-yellow focus:border-primary-yellow text-white">
+                            <option value="low">Small (e.g., Residential / Small Retail)</option>
+                            <option value="medium">Medium (e.g., Mid-Size Office / Complex)</option>
+                            <option value="high">Large (e.g., Industrial Site / Major Event)</option>
+                        </select>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="button" onclick="calculateQuote()" class="bg-primary-yellow text-black font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-yellow-400 transition duration-300 w-full text-lg">
+                            Calculate Estimate
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Result Display -->
+                <div id="quote-result" class="mt-8 pt-6 border-t border-gray-700 hidden">
+                    <p class="text-sm font-medium uppercase tracking-wider text-gray-400 mb-2">Estimated Cost</p>
+                    <h3 class="text-5xl font-extrabold text-white">
+                        R<span id="estimated-value" class="text-primary-yellow">0,000</span>
+                    </h3>
+                    <p class="text-xs text-gray-500 mt-2 italic">* This is an estimate for budgeting purposes only. A final quote requires a site visit.</p>
+                    <a href="#contact" class="inline-block mt-4 text-primary-yellow hover:text-yellow-400 font-medium text-sm transition">
+                        Request a Final, Detailed Quote &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-16 md:py-20 bg-black text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-section-header text-center mb-10 md:mb-12 text-primary-yellow">ABOUT US</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+                <!-- Text Content -->
+                <div class="lg:order-1">
+                    <p class="text-base sm:text-lg mb-6 text-gray-300">
+                        Mmalekoa Tactical Security and Projects (Pty) Ltd, established in 2018, is a premier South African security and services provider headquartered in Orange Farm, South of Johannesburg. Under the leadership of Director Johannes More, we deliver innovative, reliable, and comprehensive solutions tailored to commercial, retail, industrial, and residential clients.
+                    </p>
+                    <p class="text-base sm:text-lg mb-8 text-gray-300 font-semibold">
+                        Our mission is simple: to provide integrated, turn-key security and cleaning solutions that leverage skilled manpower, advanced technology, and data-driven insights to protect clients and their assets.
+                    </p>
+
+                    <h3 class="text-xl sm:text-2xl font-bold mb-4 text-primary-yellow">Our Core Values</h3>
+                    <!-- Core Values Grid: 2 columns on mobile, maintaining responsiveness -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-gray-900 rounded-lg shadow-xl hover:shadow-primary-yellow/30 transition duration-300">
+                            <h4 class="font-bold text-white mb-1">Integrity</h4>
+                            <p class="text-xs sm:text-sm text-gray-400">Upholding ethical standards with honesty and professionalism.</p>
+                        </div>
+                        <div class="p-4 bg-gray-900 rounded-lg shadow-xl hover:shadow-primary-yellow/30 transition duration-300">
+                            <h4 class="font-bold text-white mb-1">Readiness</h4>
+                            <p class="text-xs sm:text-sm text-gray-400">Rapid and effective responses through preparedness and proactive measures.</p>
+                        </div>
+                        <div class="p-4 bg-gray-900 rounded-lg shadow-xl hover:shadow-primary-yellow/30 transition duration-300">
+                            <h4 class="font-bold text-white mb-1">Innovation</h4>
+                            <p class="text-xs sm:text-sm text-gray-400">Embracing cutting-edge technologies to enhance service delivery.</p>
+                        </div>
+                        <div class="p-4 bg-gray-900 rounded-lg shadow-xl hover:shadow-primary-yellow/30 transition duration-300">
+                            <h4 class="font-bold text-white mb-1">Transparency</h4>
+                            <p class="text-xs sm:text-sm text-gray-400">Open and honest communication to build trust and accountability.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual - Placeholder (Image moves to bottom on mobile, but scales correctly) -->
+                <div class="lg:order-2 mt-8 lg:mt-0">
+                    <img src="https://placehold.co/600x450/FFD700/000000?text=Tactical+Excellence" alt="Modern commercial building reflecting company focus" class="w-full h-auto object-cover rounded-xl shadow-2xl border-2 border-primary-yellow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Services Section -->
+    <section id="security" class="py-16 md:py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-section-header text-center mb-12 md:mb-16 text-primary-yellow">SECURITY SERVICES</h2>
+            <!-- Services Grid: 1 column on mobile, 2 on medium, 3 on large -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Service Card 1: Armed Security & Guarding -->
+                <div class="bg-black p-6 md:p-8 rounded-xl shadow-2xl border-t-4 border-primary-yellow hover:translate-y-[-5px] transition duration-300">
+                    <div class="text-primary-yellow mb-4">
+                        <svg class="w-8 h-8 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 005 15.536V17a1 1 0 001 1h12a1 1 0 001-1v-1.464a12.02 12.02 0 001.618-8.588z"></path></svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">Guarding & Armed Response</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Well-trained armed or unarmed security officers providing rapid emergency response, access control, and perimeter security.</p>
+                    <ul class="list-disc pl-5 text-xs text-gray-500">
+                        <li>Defensive driving & risk handling</li>
+                        <li>Emergency First Aid</li>
+                        <li>24/7 Monitoring Services</li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 2: Technical Installations -->
+                <div class="bg-black p-6 md:p-8 rounded-xl shadow-2xl border-t-4 border-primary-yellow hover:translate-y-[-5px] transition duration-300">
+                    <div class="text-primary-yellow mb-4">
+                        <svg class="w-8 h-8 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.55 4.55a1 1 0 010 1.414l-4.55 4.55a1 1 0 01-1.414 0l-4.55-4.55a1 1 0 010-1.414l4.55-4.55a1 1 0 011.414 0zM12 21V3M3 10h18"></path></svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">CCTV & System Installations</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Installation and maintenance of modern security systems, including cameras, alarms, and access control for homes and businesses.</p>
+                    <ul class="list-disc pl-5 text-xs text-gray-500">
+                        <li>Wireless Systems & Remote View</li>
+                        <li>Gate Motors & Electric Fencing</li>
+                        <li>24/7 Technical Support</li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 3: Specialized Protection -->
+                <div class="bg-black p-6 md:p-8 rounded-xl shadow-2xl border-t-4 border-primary-yellow hover:translate-y-[-5px] transition duration-300">
+                    <div class="text-primary-yellow mb-4">
+                        <svg class="w-8 h-8 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">VIP & Event Security</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Special protection for high-value items, company leaders, important guests, and crowd control for events of all sizes.</p>
+                    <ul class="list-disc pl-5 text-xs text-gray-500">
+                        <li>Mobile & Foot Patrols (GPS tracked)</li>
+                        <li>Trained Bouncers & Crowd Control</li>
+                        <li>Retail Guarding Specialists</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cleaning Services Section -->
+    <section id="cleaning" class="py-16 md:py-20 bg-black text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-section-header text-center mb-12 md:mb-16 text-primary-yellow">CLEANING SERVICES</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center">
+                <!-- Visual - Placeholder -->
+                <div class="md:order-1 mt-8 md:mt-0">
+                    <img src="https://placehold.co/600x400/111111/FFFFFF?text=Pristine+Environments" alt="Clean and hygienic office space" class="w-full h-auto object-cover rounded-xl shadow-2xl border-2 border-primary-yellow">
+                </div>
+                
+                <!-- Text Content -->
+                <div class="md:order-2">
+                    <p class="text-base sm:text-lg mb-8 text-gray-300">
+                        Beyond protection, Mmalekoa Tactical ensures your environment remains spotless and hygienic. We offer comprehensive cleaning services for all sectors using eco-friendly products and advanced equipment, ensuring a clean and secure operational space.
+                    </p>
+
+                    <h3 class="text-xl sm:text-2xl font-bold mb-4 text-primary-yellow">Our Cleaning Portfolio</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start">
+                            <span class="text-primary-yellow mr-3 mt-1 flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4M17 3v4M21 5h-4M18 17h4M16 5l-2.5 2.5M16 19l-2.5-2.5M7 12h10M7 12a2 2 0 100 0z"></path></svg>
+                            </span>
+                            <p class="text-white font-medium">Commercial & Office Cleaning: <span class="text-gray-400 text-base font-normal">Routine and deep cleaning for professional workspaces.</span></p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-primary-yellow mr-3 mt-1 flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-1 0h-2m-1 0h-2M5 21h2M17 7h1"></path></svg>
+                            </span>
+                            <p class="text-white font-medium">Industrial & Retail Cleaning: <span class="text-gray-400 text-base font-normal">Heavy-duty cleaning for factories, warehouses, and shopping centers.</span></p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-primary-yellow mr-3 mt-1 flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3M10 9v6m2-3V9"></path></svg>
+                            </span>
+                            <p class="text-white font-medium">Specialized Cleaning: <span class="text-gray-400 text-base font-normal">End of Tenancy, Floor Maintenance, Carpet, and Window Cleaning.</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="bg-primary-yellow py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between text-black text-center md:text-left">
+            <h2 class="text-2xl md:text-4xl font-extrabold mb-4 md:mb-0">
+                Ready for Integrated Safety and Cleanliness?
+            </h2>
+            <a href="#contact" class="bg-black text-primary-yellow font-bold py-3 px-8 rounded-lg shadow-xl hover:bg-gray-800 transition duration-300 transform hover:scale-105">
+                Connect with Our Team
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-section-header text-center mb-10 md:mb-12 text-primary-yellow">GET IN TOUCH</h2>
+            <!-- Contact Grid: Stacked on mobile, 3 columns on desktop -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Contact Info Card -->
+                <div class="md:col-span-1 bg-black p-6 md:p-8 rounded-xl shadow-2xl border-l-4 border-primary-yellow">
+                    <h3 class="text-xl md:text-2xl font-bold mb-4">Contact Details</h3>
+                    <div class="space-y-4 text-gray-400 text-sm">
+                        <div class="flex items-start">
+                            <span class="text-primary-yellow mr-3 mt-1 flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            </span>
+                            <div>
+                                <p class="font-semibold text-white">Phone</p>
+                                <a href="tel:+27843298007" class="hover:text-primary-yellow transition duration-300">+27 84 329 8007</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-primary-yellow mr-3 mt-1 flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </span>
+                            <div>
+                                <p class="font-semibold text-white">Email</p>
+                                <a href="mailto:Johannesmore72@gmail.com" class="hover:text-primary-yellow transition duration-300">Johannesmore72@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-primary-yellow mr-3 mt-1 flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </span>
+                            <div>
+                                <p class="font-semibold text-white">Head Office</p>
+                                <p>6935 Lakeside ext 2 kwatembe street, Orange farm 1845</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="md:col-span-2 bg-black p-6 md:p-8 rounded-xl shadow-2xl">
+                    <h3 class="text-xl md:text-2xl font-bold mb-6">Send Us a Message</h3>
+                    <form onsubmit="event.preventDefault(); showConfirmation();" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Full Name</label>
+                            <input type="text" id="name" name="name" required class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-primary-yellow focus:border-primary-yellow text-white">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Email or Phone</label>
+                            <input type="text" id="email" name="email" required class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-primary-yellow focus:border-primary-yellow text-white">
+                        </div>
+                        <div>
+                            <label for="service" class="block text-sm font-medium text-gray-300 mb-1">Service Interested In</label>
+                            <select id="service" name="service" class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-primary-yellow focus:border-primary-yellow text-white">
+                                <option>General Inquiry</option>
+                                <option>Security Guarding</option>
+                                <option>CCTV Installation</option>
+                                <option>Event Security</option>
+                                <option>Commercial Cleaning</option>
+                                <option>Residential Cleaning</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-1">Message</label>
+                            <textarea id="message" name="message" rows="4" required class="w-full p-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-primary-yellow focus:border-primary-yellow text-white"></textarea>
+                        </div>
+                        <button type="submit" class="bg-primary-yellow text-black font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-yellow-400 transition duration-300 w-full">
+                            Submit Inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-500 py-6 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 text-center text-xs sm:text-sm">
+            <p>&copy; 2025 Mmalekoa Tactical Security and Projects. All Rights Reserved.</p>
+            <p class="mt-2">Safety, Protection, and Hygiene Excellence in South Africa.</p>
+        </div>
+    </footer>
+
+    <!-- Custom Modal for Confirmation -->
+    <div id="confirmation-modal" class="fixed inset-0 bg-black bg-opacity-75 hidden items-center justify-center z-50 p-4">
+        <div class="bg-gray-900 p-8 rounded-xl shadow-2xl border-t-4 border-primary-yellow max-w-sm w-full text-center">
+            <svg class="w-16 h-16 mx-auto text-primary-yellow mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 005 15.536V17a1 1 0 001 1h12a1 1 0 001-1v-1.464a12.02 12.02 0 001.618-8.588z"></path></svg>
+            <h3 class="text-xl font-bold text-white mb-2">Inquiry Sent!</h3>
+            <p class="text-gray-400 mb-6">Thank you for connecting with Mmalekoa Tactical. We will review your request and get back to you shortly.</p>
+            <button onclick="closeConfirmation()" class="bg-primary-yellow text-black font-bold py-2 px-6 rounded-lg hover:bg-yellow-400 transition duration-300">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for dynamic behavior
+
+        // 1. Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Hide mobile menu when a link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+
+        // 2. Custom Confirmation Modal
+        const confirmationModal = document.getElementById('confirmation-modal');
+
+        function showConfirmation() {
+            // In a real application, you would send the form data to a server here.
+            // For this static demo, we just show the confirmation.
+            confirmationModal.classList.remove('hidden');
+            confirmationModal.classList.add('flex');
+            
+            // Optional: Clear the form fields after "submission"
+            document.querySelector('form').reset();
+        }
+
+        function closeConfirmation() {
+            confirmationModal.classList.add('hidden');
+            confirmationModal.classList.remove('flex');
+        }
+
+        // 3. Smooth Scrolling for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 4. Quick Quote Calculator Logic (New Immediate Benefit Feature)
+        function calculateQuote() {
+            const serviceType = document.getElementById('serviceType').value;
+            const scopeSize = document.getElementById('scopeSize').value;
+            const resultElement = document.getElementById('quote-result');
+            const valueElement = document.getElementById('estimated-value');
+
+            let basePrice = 0;
+            let multiplier = 1;
+            let isMonthly = true;
+
+            // 1. Determine Base Price based on Service
+            switch (serviceType) {
+                case 'guarding':
+                    // Estimated base for minimal 1 unarmed guard, 12-hour shift, 30 days
+                    basePrice = 8500;
+                    isMonthly = true;
+                    break;
+                case 'cctv':
+                    // Estimated base for a small 4-camera system installation (one-time)
+                    basePrice = 5000;
+                    isMonthly = false;
+                    break;
+                case 'cleaning':
+                    // Estimated base for weekly small commercial cleaning (4 visits/month)
+                    basePrice = 4000;
+                    isMonthly = true;
+                    break;
+            }
+
+            // 2. Determine Multiplier based on Scope
+            switch (scopeSize) {
+                case 'medium':
+                    multiplier = 1.8;
+                    break;
+                case 'high':
+                    multiplier = 3.2;
+                    break;
+                case 'low':
+                default:
+                    multiplier = 1.0;
+                    break;
+            }
+
+            let finalEstimate = Math.round(basePrice * multiplier / 100) * 100; // Round to nearest 100
+
+            // Format the number nicely (e.g., 12,500)
+            const formattedEstimate = finalEstimate.toLocaleString('en-ZA', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+
+            valueElement.textContent = formattedEstimate;
+            
+            // Update the asterisk text
+            const asteriskText = document.querySelector('#quote-result .text-xs.text-gray-500');
+            if (isMonthly) {
+                 asteriskText.textContent = "* This is a minimum monthly estimate for budgeting purposes only. A final quote requires a site visit.";
+            } else {
+                 asteriskText.textContent = "* This is a minimum one-time installation cost estimate for budgeting. A final quote requires a site visit.";
+            }
+
+            resultElement.classList.remove('hidden');
+            resultElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Function to update scope label dynamically for better UX
+        document.getElementById('serviceType').addEventListener('change', function() {
+            const label = document.getElementById('scopeLabel');
+            document.getElementById('quote-result').classList.add('hidden'); // Hide result on change
+            switch(this.value) {
+                case 'guarding':
+                    label.textContent = '2. Estimate Scope (e.g., Residential / Commercial Site / Industrial Site)';
+                    break;
+                case 'cctv':
+                    label.textContent = '2. Estimate Scope (e.g., 4 Cameras / 8 Cameras / 16+ Cameras)';
+                    break;
+                case 'cleaning':
+                    label.textContent = '2. Estimate Scope (e.g., Small Office / Large Warehouse / Complex)';
+                    break;
+                default:
+                    label.textContent = '2. Estimate Scope (e.g., Small Retail / 4 Cameras / Small Office)';
+            }
+        });
+    </script>
+
+</body>
+</html>
